@@ -1,6 +1,9 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_playerscene"]
+[ext_resource type="PackedScene" path="res://scenes/projectile.tscn" id="3_projectile"]
+[ext_resource type="Resource" path="res://data/foods/apple.tres" id="4_apple"]
+[ext_resource type="Script" path="res://scripts/player/target_dummy.gd" id="5_dummy"]
 
 [sub_resource type="PlaneMesh" id="floor_mesh"]
 size = Vector2(30, 30)
@@ -16,6 +19,13 @@ data = PackedVector3Array(-15, 0, -15, 15, 0, 15, -15, 0, 15, -15, 0, -15, 15, 0
 
 [sub_resource type="BoxShape3D" id="wall_shape"]
 size = Vector3(30, 6, 0.5)
+
+[sub_resource type="CapsuleMesh" id="dummy_mesh"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="ConvexPolygonShape3D" id="dummy_shape"]
+points = PackedVector3Array(-0.2, -0.9, -0.2, 0.2, -0.9, -0.2, -0.2, -0.9, 0.2, 0.2, -0.9, 0.2, -0.2, 0.9, -0.2, 0.2, 0.9, -0.2, -0.2, 0.9, 0.2, 0.2, 0.9, 0.2)
 
 [node name="TestRoom" type="Node3D"]
 
@@ -66,6 +76,19 @@ shape = SubResource("wall_shape")
 
 [node name="Player" parent="." instance=ExtResource("2_playerscene")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+projectile_scene = ExtResource("3_projectile")
+throw_food = ExtResource("4_apple")
+
+[node name="TargetDummy" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -8)
+input_ray_pickable = true
+script = ExtResource("5_dummy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TargetDummy"]
+mesh = SubResource("dummy_mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TargetDummy"]
+shape = SubResource("dummy_shape")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 0, 8, 0)

@@ -18,12 +18,12 @@ func launch(direction: Vector3, shooter: Node3D) -> void:
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	var from := state.transform.origin
 	var to := from + linear_velocity * state.step
-	var space := state.get_world_3d().direct_space_state
+	var space: PhysicsDirectSpaceState3D = state.get_world_3d().direct_space_state
 	var query := PhysicsRayQueryParameters3D.create(from, to)
 	query.exclude = [get_parent()]
 	if get_meta("shooter") != null:
 		query.exclude.append(get_meta("shooter"))
-	var hit := space.intersect_ray(query)
+	var hit: Dictionary = space.intersect_ray(query)
 	if hit.is_empty():
 		state.transform.origin = to
 		return

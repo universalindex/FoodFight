@@ -1,20 +1,23 @@
 extends Area3D
 
-@export var health_label_path: NodePath
-
 var state: PlayerState
 
 
 func _ready() -> void:
+	add_to_group("targets")
 	state = PlayerState.new()
 	add_child(state)
-	if not health_label_path.is_empty():
-		var label := get_node_or_null(health_label_path) as Label
-		if label:
-			state.changed.connect(func() -> void: label.text = "HP %d" % int(state.health()))
+	state.died.connect(_on_died)
 
 
-func _on_input_event(_camera: Node, event: InputEvent, _position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.pressed and state != null:
-		var food := load("res://data/foods/apple.tres") as FoodData
-		state.apply_hit(food)
+func take_hit(food: FoodData) -> void:
+	if state == null or state.is_dead:
+		return
+	print("%s hit for %.1f splat (hp %d, wet %s)" % [food.display_name, food.splat_damage, int(state.health()), state.is_wet()])
+	state.apply_hit(food)
+
+
+func _on_died() -> void:
+	print("Target died. Respawning in 3s.")
+	await get_tree().create_timer(3.0).timeout
+	state.reset()
