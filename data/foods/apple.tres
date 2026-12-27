@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FoodData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/food/food_data.gd" id="1_food"]
+
+[resource]
+script = ExtResource("1_food")
+id = &"apple"
+display_name = "Apple"
+family = 2
+delivery = 1
+splat_damage = 8.0
+stain_damage = 0.0
+wet_multiplier = 1.0
+wetness_added = 5.0
+shots_per_second = 1.0
+projectile_speed = 16.0
+gravity_scale = 1.0
+splash_radius = 0.0
+washes_solids = false
+side_effect = &""
+combo_with = Array[StringName]([])
+splat_color = Color(0.85, 0.2, 0.2, 1)
+magazine_size = 4
+reload_seconds = 1.2

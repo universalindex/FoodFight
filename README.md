@@ -27,3 +27,5 @@ docs/            living documentation and explainers (start with docs/README.md)
 ## Documentation
 
 The [design document](Food%20Fight%20FPS%20Design%20Document.md) holds the rules and decisions. The [docs folder](docs/) is kept up to date as the game grows — it explains how systems work, with worked examples from actual gameplay code.
+
+As an additional note this project was built a lot with AI, I did not know game development and wanted to learn it, the [docs folder](docs/) contains the learning exercises and explanations that helped me learn as I built the game.
